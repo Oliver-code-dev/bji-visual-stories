@@ -1,1 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="author"
+      content="Gustavo de Oliveira, Lucas Benjamin Garcia Andrade, Karoline Garlet Goulart, Vitor Knopka da Silva, João Pedro Leão Soares"
+    />
+    <meta name="description" content="Galería de fotos de BJ Visual Stories." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Galería | BJ Visual Stories" />
+    <meta property="og:description" content="Galería de BJ Visual Stories." />
+
+    <!-- Segurança: a página só carrega recursos próprios (e as fontes do Google). Sem formulários. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https://drive.google.com https://lh3.googleusercontent.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <title>Galería | BJ Visual Stories</title>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="../images/logo.svg" alt="Logo de BJ Visual Stories, ir al inicio" />
+        </a>
+
+        <div class="header-actions">
+            <nav class="main-nav" aria-label="Principal">
+                <ul>
+                    <li><a href="index.html#home">Inicio</a></li>
+                    <li><a href="index.html#about">Sobre</a></li>
+                    <li><a href="galeria.html" aria-current="page">Galería</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://w.app/bj-visual-stories" class="button" target="_blank" rel="noopener noreferrer">¡Vamos a conversar!<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <h1 class="visually-hidden">Galería de BJ Visual Stories</h1>
+
+        <section class="featured" aria-labelledby="featured-heading">
+            <h2 id="featured-heading" class="section-title">Destacados</h2>
+
+            <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Fotos destacadas">
+                <div class="carousel-track">
+                <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="1 de 5">
+                    <img src="../images/foto2.svg" alt="Foto destacada 1" loading="eager" />
+                </figure>
+                <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="2 de 5">
+                    <img src="../images/foto1.svg" alt="Foto destacada 2" loading="lazy" />
+                </figure>
+                <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="3 de 5">
+                    <img src="../images/foto2.svg" alt="Foto destacada 3" loading="lazy" />
+                </figure>
+                <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="4 de 5">
+                    <img src="../images/foto1.svg" alt="Foto destacada 4" loading="lazy" />
+                </figure>
+                <figure class="carousel-slide" role="group" aria-roledescription="diapositiva" aria-label="5 de 5">
+                    <img src="../images/foto2.svg" alt="Foto destacada 5" loading="lazy" />
+                </figure>
+                </div>
+
+                <div class="carousel-controls">
+                    <div class="carousel-dots" role="group" aria-label="Elegir diapositiva">
+                    <button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 1" aria-current="true"></button>
+                    <button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 2"></button>
+                    <button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 3"></button>
+                    <button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 4"></button>
+                    <button type="button" class="carousel-dot" aria-label="Ir a la diapositiva 5"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Cada ano é uma seção. As fotos do Drive serão adicionadas aqui com JavaScript. -->
+        <section class="gallery-year" aria-labelledby="year-2026">
+            <h2 id="year-2026" class="section-title" data-reveal>2026</h2>
+
+            <ul class="gallery-grid">
+                <li class="gallery-item" data-reveal><img src="../images/foto1.svg" alt="Foto de 2026, número 1" loading="lazy" /></li>
+                <li class="gallery-item" data-reveal><img src="../images/foto2.svg" alt="Foto de 2026, número 2" loading="lazy" /></li>
+                <li class="gallery-item" data-reveal><img src="../images/foto1.svg" alt="Foto de 2026, número 3" loading="lazy" /></li>
+                <li class="gallery-item" data-reveal><img src="../images/foto2.svg" alt="Foto de 2026, número 4" loading="lazy" /></li>
+                <li class="gallery-item" data-reveal><img src="../images/foto1.svg" alt="Foto de 2026, número 5" loading="lazy" /></li>
+                <li class="gallery-item" data-reveal><img src="../images/foto2.svg" alt="Foto de 2026, número 6" loading="lazy" /></li>
+                <li class="gallery-item" data-reveal><img src="../images/foto1.svg" alt="Foto de 2026, número 7" loading="lazy" /></li>
+                <li class="gallery-item" data-reveal><img src="../images/foto2.svg" alt="Foto de 2026, número 8" loading="lazy" /></li>
+            </ul>
+        </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="footer-cta" data-reveal>
+            <h2 class="footer-title">¿Listo para contar tus historias?</h2>
+            <a href="https://w.app/bj-visual-stories" target="_blank" rel="noopener noreferrer" class="button">Vamos a conversar <span aria-hidden="true">→</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+        </div>
+
+        <div class="footer-info" data-reveal>
+            <img class="footer-logo" src="../images/logo.svg" alt="BJ Visual Stories" />
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/benja_grcc/" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/instagram.svg" alt="Instagram de BJ Visual Stories" />
+                </a>
+                <a href="https://w.app/bj-visual-stories" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/whatsapp.svg" alt="WhatsApp de BJ Visual Stories" />
+                </a>
+            </div>
+
+            <p class="copyright">© 2026 | BJ Visual Stories - Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
 
