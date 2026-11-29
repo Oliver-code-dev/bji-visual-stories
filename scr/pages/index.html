@@ -1,1 +1,152 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="author"
+      content="Gustavo de Oliveira, Lucas Benjamin Garcia Andrade, Karoline Garlet Goulart, Vitor Knopka da Silva, João Pedro Leão Soares"
+    />
+    <meta name="description" content="BJ Visual Stories: videomaker y fotógrafo que captura los momentos que merecen ser recordados." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BJ Visual Stories" />
+    <meta property="og:description" content="Historias que merecen ser recordadas." />
 
+    <!-- Segurança: a página só carrega recursos próprios (e as fontes do Google). Sem formulários. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; img-src 'self' data: https://drive.google.com https://lh3.googleusercontent.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+    <title>BJ Visual Stories</title>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Saltar al contenido</a>
+
+    <header class="site-header">
+        <a href="index.html" class="logo">
+            <img src="../images/logo.svg" alt="Logo de BJ Visual Stories, ir al inicio" />
+        </a>
+
+        <div class="header-actions">
+            <nav class="main-nav" aria-label="Principal">
+                <ul>
+                    <li><a href="#home" aria-current="page">Inicio</a></li>
+                    <li><a href="#about">Sobre</a></li>
+                    <li><a href="galeria.html">Galería</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <a href="https://w.app/bj-visual-stories" class="button" target="_blank" rel="noopener noreferrer">¡Vamos a conversar!<span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+        </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+        <section id="home" class="hero" aria-labelledby="hero-heading">
+            <img class="hero-image" src="../images/plano-de-fundo.svg" alt="" fetchpriority="high" />
+            <h1 id="hero-heading" class="hero-title">Historias que merecen ser recordadas.</h1>
+        </section>
+
+        <section id="gallery" class="films" aria-labelledby="gallery-heading">
+            <div class="films-header" data-reveal>
+                <h2 id="gallery-heading" class="section-title">Galería</h2>
+                <a href="galeria.html" class="films-link">Ver galería <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="films-grid">
+                <article class="film-card" data-reveal>
+                    <a href="galeria.html">
+                        <img src="../images/foto1.svg" alt="Foto de la galería" loading="lazy" />
+                    </a>
+                </article>
+                <article class="film-card" data-reveal>
+                    <a href="galeria.html">
+                        <img src="../images/foto2.svg" alt="Foto de la galería" loading="lazy" />
+                    </a>
+                </article>
+                <article class="film-card" data-reveal>
+                    <a href="galeria.html">
+                        <img src="../images/foto1.svg" alt="Foto de la galería" loading="lazy" />
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section id="about" class="about" aria-labelledby="about-heading">
+            <img class="about-photo" data-reveal src="../images/foto-de-perfil.svg" alt="Retrato de Benjamin al aire libre" loading="lazy" />
+
+            <div class="about-content" data-reveal>
+                <h2 id="about-heading" class="section-title">Sobre Benjamin</h2>
+
+                <p class="about-text">
+                    Soy un videomaker y fotógrafo que cree en el valor de los momentos y
+                    en las historias que nacen de ellos.
+                </p>
+                <p class="about-text">
+                    Para mí, el tiempo es el tesoro más valioso que tenemos. Por eso
+                    creo que cada momento, por pequeño que parezca, merece ser vivido,
+                    recordado y atesorado.
+                </p>
+
+                <a href="https://w.app/bj-visual-stories" class="button" target="_blank" rel="noopener noreferrer">¡Vamos a conversar! <span aria-hidden="true">→</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+            </div>
+        </section>
+
+        <section class="services" aria-labelledby="services-heading">
+            <div class="services-content" data-reveal>
+                <h2 id="services-heading" class="section-title">Lo que hago</h2>
+                <p class="services-text">
+                    Mi propósito es capturar esos instantes que hacen especial cada
+                    etapa de nuestra vida, para que algún día podamos volver a ellos y
+                    revivir las emociones, las personas y las historias que nos marcaron.
+                </p>
+                <a href="galeria.html" class="button">Ver galería <span aria-hidden="true">→</span></a>
+            </div>
+
+            <div class="services-grid">
+                <figure class="service-card" data-reveal>
+                    <img src="../images/foto3.svg" alt="Retrato en blanco y negro de un hombre junto a un letrero luminoso" loading="lazy" />
+                </figure>
+                <figure class="service-card" data-reveal>
+                    <img src="../images/foto4.svg" alt="Dos personas conversando en una mesa de un restaurante, en blanco y negro" loading="lazy" />
+                </figure>
+                <figure class="service-card" data-reveal>
+                    <img src="../images/foto5.svg" alt="Hombre tatuado comiendo en un restaurante" loading="lazy" />
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="footer-cta" data-reveal>
+            <h2 class="footer-title">¿Listo para contar tus historias?</h2>
+            <a href="https://w.app/bj-visual-stories" target="_blank" rel="noopener noreferrer" class="button">Vamos a conversar <span aria-hidden="true">→</span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+        </div>
+
+        <div class="footer-info" data-reveal>
+            <img class="footer-logo" src="../images/logo.svg" alt="BJ Visual Stories" />
+
+            <div class="social-links">
+                <a href="https://www.instagram.com/benja_grcc/" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/instagram.svg" alt="Instagram de BJ Visual Stories" />
+                </a>
+                <a href="https://w.app/bj-visual-stories" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/whatsapp.svg" alt="WhatsApp de BJ Visual Stories" />
+                </a>
+            </div>
+
+            <p class="copyright">© 2026 | BJ Visual Stories - Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
