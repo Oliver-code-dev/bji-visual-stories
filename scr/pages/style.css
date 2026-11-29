@@ -1,1 +1,903 @@
+/* ==========================================================================
+   BJ Visual Stories - Estilos
+   Ordem: 1 Variáveis · 2 Base · 3 Acessibilidade · 4 Botões · 5 Cabeçalho
+          6 Início · 7 Galeria · 8 Vídeo · 9 Rodapé · 10 Animações
+          11 Telas pequenas
+   ========================================================================== */
+
+/* 1. Variáveis -------------------------------------------------------------
+   As cores, fontes e medidas ficam aqui para mudar tudo em um só lugar. */
+:root {
+    --color-background: #0c1b21;
+    --color-background-deep: #07161d;
+    --color-panel: #253745;
+    --color-text: #ffffff;
+    --color-text-soft: rgba(255, 255, 255, 0.82);
+    --color-line: rgba(255, 255, 255, 0.28);
+    --color-button: rgba(5, 16, 22, 0.55);
+    --color-header: rgba(7, 22, 29, 0.92);
+    --color-focus: #ffd166;
+
+    --font-heading: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+    --max-width: 1520px;
+    --margin: clamp(1rem, 5vw, 3.75rem);
+    /* Margem lateral: cresce em telas enormes para o conteúdo ficar centralizado */
+    --side-margin: max(var(--margin), calc((100% - var(--max-width)) / 2));
+    --section-spacing: clamp(2.5rem, 6vw, 6rem);
+
+    --radius: 1.25rem;
+    --shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.45);
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    /* O cabeçalho é fixo: esta margem evita que cubra o título ao pular para uma seção */
+    scroll-padding-top: 8rem;
+}
+
+body {
+    margin: 0;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    /* Pontinhos bem suaves, como a textura do design (sem carregar nenhuma imagem) */
+    background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.5px);
+    background-size: 14px 14px;
+}
+
+main {
+    flex: 1;
+}
+
+main:focus {
+    outline: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Títulos de seção (a barrinha branca da esquerda vem do design) */
+.section-title {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: clamp(2rem, 4.2vw, 4rem);
+    line-height: 1.1;
+    padding-left: 1rem;
+    border-left: 0.3rem solid var(--color-text);
+}
+
+/* 3. Acessibilidade --------------------------------------------------------- */
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 200;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    background: var(--color-text);
+    color: var(--color-background-deep);
+    font-weight: 700;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+/* Texto só para leitores de tela */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Foco bem visível para quem navega pelo teclado */
+:focus-visible {
+    outline: 0.2rem solid var(--color-focus);
+    outline-offset: 0.2rem;
+}
+
+/* 4. Botões ---------------------------------------------------------------- */
+.button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.8rem 1.6rem;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--color-text);
+    background: var(--color-button);
+    border: 0.15rem solid rgba(255, 255, 255, 0.6);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.14);
+    border-color: var(--color-text);
+}
+
+/* 5. Cabeçalho --------------------------------------------------------------
+   É fixo: fica no topo enquanto a pessoa rola a página. */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem var(--side-margin);
+    background-color: var(--color-header);
+    -webkit-backdrop-filter: blur(0.75rem);
+    backdrop-filter: blur(0.75rem);
+    border-bottom: 1px solid var(--color-line);
+}
+
+/* No início flutua sobre a foto grande: transparente no topo e sólido ao descer
+   (o script adiciona a classe .is-scrolled quando a página desce um pouco). */
+body:has(.hero) .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-bottom-color: transparent;
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+/* Degradê escuro para o menu ser legível sobre qualquer foto */
+body:has(.hero) .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(7, 22, 29, 0.7), transparent);
+    transition: opacity 0.35s ease;
+}
+
+body:has(.hero) .site-header.is-scrolled {
+    background-color: var(--color-header);
+    -webkit-backdrop-filter: blur(0.75rem);
+    backdrop-filter: blur(0.75rem);
+    border-bottom-color: var(--color-line);
+}
+
+body:has(.hero) .site-header.is-scrolled::before {
+    opacity: 0;
+}
+
+.logo img {
+    width: clamp(6.5rem, 11vw, 11rem);
+    height: auto;
+}
+
+/* Como no design: logo à esquerda, menu no centro, botão à direita */
+.header-actions {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: clamp(1rem, 3vw, 3rem);
+}
+
+.main-nav {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(0.75rem, 3vw, 3rem);
+}
+
+.main-nav a {
+    position: relative;
+    display: inline-block;
+    padding: 0.35rem 0;
+    font-weight: 700;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Sublinhado que cresce ao passar o mouse (e fica na página atual) */
+.main-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+
+.main-nav a:hover::after,
+.main-nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+}
+
+/* 6. Início ---------------------------------------------------------------- */
+.hero {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: clamp(30rem, 58vw, 70rem);
+    padding: 0 var(--side-margin) clamp(2rem, 5vw, 5rem);
+    overflow: hidden;
+    background: var(--color-background-deep);
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Degradê escuro para o texto branco ser sempre legível */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(7, 22, 29, 0.6), rgba(7, 22, 29, 0.15) 35%, rgba(7, 22, 29, 0.75));
+}
+
+.hero-title {
+    position: relative;
+    z-index: 1;
+    max-width: 14ch;
+    font-family: var(--font-heading);
+    font-weight: 500;
+    font-size: clamp(2.6rem, 7.2vw, 8rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-shadow: 0 0.1em 0.5em rgba(0, 0, 0, 0.55);
+}
+
+.films {
+    padding: var(--section-spacing) var(--side-margin);
+}
+
+.films-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: clamp(1.5rem, 3vw, 3rem);
+}
+
+/* Em "Últimas películas" o título fica em maiúsculas com uma linha ao lado */
+.films .section-title {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding-left: 0;
+    border-left: 0;
+    text-transform: uppercase;
+    font-size: clamp(2rem, 4.6vw, 5rem);
+}
+
+.films .section-title::after {
+    content: "";
+    width: clamp(3rem, 12vw, 15rem);
+    height: 1px;
+    background: var(--color-text-soft);
+}
+
+.films-link {
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-bottom: 0.4rem;
+}
+
+.films-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+}
+
+.films-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    grid-template-rows: repeat(2, clamp(12rem, 17vw, 20rem));
+    gap: 1rem;
+}
+
+.film-card:first-child {
+    grid-row: span 2;
+}
+
+.film-card {
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.film-card a {
+    position: relative;
+    display: block;
+    height: 100%;
+}
+
+.film-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Mantém a parte de cima da foto (onde ficam as cabeças) quando o cartão corta */
+    object-position: center 20%;
+    transition: transform 0.7s ease;
+}
+
+.film-card a:hover img,
+.film-card a:focus-visible img {
+    transform: scale(1.06);
+}
+
+/* O cartão tem overflow: hidden e cortaria o contorno de foco que fica por fora:
+   por isso, nestes links o contorno é desenhado por dentro. */
+.film-card a:focus-visible {
+    outline-offset: -0.3rem;
+}
+
+/* Com poucos filmes (o script marca a quantidade em data-count), a grade se ajusta */
+.films-grid[data-count] {
+    grid-template-rows: clamp(14rem, 30vw, 32rem);
+}
+
+.films-grid[data-count="1"] {
+    grid-template-columns: 1fr;
+}
+
+.films-grid[data-count="2"] {
+    grid-template-columns: 1fr 1fr;
+}
+
+.films-grid[data-count] .film-card:first-child {
+    grid-row: auto;
+}
+
+/* Degradê + título embaixo à esquerda */
+.film-card a::after {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+    pointer-events: none;
+}
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 6rem);
+    padding: clamp(2rem, 4vw, 4rem) var(--side-margin);
+    background: var(--color-panel);
+}
+
+.about-photo {
+    width: min(100%, 44rem);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 0.4rem solid rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow);
+    justify-self: center;
+}
+
+.about-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.about-text,
+.services-text {
+    font-size: clamp(1.05rem, 1.5vw, 1.75rem);
+    line-height: 1.5;
+}
+
+/* "Sobre Benjamin" e "Lo que hago": etiqueta pequena com uma linha */
+.about .section-title,
+.services .section-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-left: 0;
+    border-left: 0;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.about .section-title::after,
+.services .section-title::after {
+    content: "";
+    width: 3.5rem;
+    height: 1px;
+    background: var(--color-text-soft);
+}
+
+.services {
+    display: grid;
+    grid-template-columns: 1fr 2.4fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+    padding: var(--section-spacing) var(--side-margin);
+}
+
+.services-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.5rem;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+/* Cada foto de "Lo que hago" é um cartão: o mesmo efeito de zoom das películas */
+.service-card {
+    margin: 0;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.service-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition: transform 0.7s ease;
+}
+
+.service-card:hover img {
+    transform: scale(1.06);
+}
+
+/* 7. Galeria --------------------------------------------------------------- */
+.featured,
+.gallery-year {
+    padding: clamp(1.5rem, 3vw, 3rem) var(--side-margin) 0;
+}
+
+.featured:last-of-type,
+.gallery-year:last-of-type {
+    padding-bottom: var(--section-spacing);
+}
+
+.featured .section-title,
+.gallery-year .section-title {
+    margin-bottom: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+/* Carrossel: usa a rolagem com "ímã" (scroll-snap) do próprio navegador,
+   assim também funciona deslizando o dedo e sem JavaScript. */
+.carousel {
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.carousel-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel-slide {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 100%;
+    margin: 0;
+    scroll-snap-align: start;
+    background: #000;
+}
+
+/* Fundo: a mesma foto, ampliada e desfocada */
+.carousel-slide::before {
+    content: "";
+    position: absolute;
+    inset: -2rem;
+    background: var(--photo) center / cover;
+    filter: blur(24px) brightness(0.6);
+}
+
+.carousel-slide img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 80svh;
+    position: relative;
+    display: block;
+    /* "contain" mostra a foto inteira (nada de cabeças cortadas) */
+    object-fit: contain;
+}
+
+.carousel-controls {
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+    bottom: clamp(0.75rem, 2vw, 1.5rem);
+    padding: 0.5rem 0.8rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.carousel-dots {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.carousel-dot {
+    position: relative;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.carousel-dot {
+    width: clamp(0.55rem, 0.8vw, 0.75rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-text);
+    opacity: 0.55;
+}
+
+/* Área de toque maior (mínimo confortável para o dedo) sem aumentar o ponto */
+.carousel-dot::before {
+    content: "";
+    position: absolute;
+    inset: -0.8rem -0.3rem;
+}
+
+.carousel-dot[aria-current="true"] {
+    opacity: 1;
+    transform: scale(1.3);
+}
+
+.carousel-dot:hover {
+    opacity: 1;
+}
+
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: clamp(0.75rem, 1.5vw, 1.5rem);
+    align-items: start;
+}
+
+/* Fotos: colunas que respeitam a proporção de cada foto (sem cortes e sem buracos) */
+.gallery-grid {
+    display: block;
+    column-count: 3;
+    column-gap: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.gallery-grid .gallery-item {
+    break-inside: avoid;
+    margin-bottom: clamp(0.75rem, 1.5vw, 1.5rem);
+}
+
+.gallery-item {
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto;
+    /* Cada foto mantém sua proporção original; 3 / 2 só reserva espaço até ela carregar */
+    aspect-ratio: auto 3 / 2;
+    transition: transform 0.7s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* 9. Rodapé ---------------------------------------------------------------- */
+.site-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3rem);
+    padding: clamp(2rem, 4vw, 4rem) var(--side-margin) 1.5rem;
+    border-top: 1px solid var(--color-line);
+}
+
+.footer-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: center;
+}
+
+.footer-title {
+    max-width: 20ch;
+    font-size: clamp(1.25rem, 2vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.footer-info {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.footer-logo {
+    grid-column: 1;
+    width: clamp(7.5rem, 14vw, 15rem);
+    height: auto;
+}
+
+/* A linha longa do design entre o logo e as redes */
+.footer-info::after {
+    content: "";
+    grid-column: 2;
+    grid-row: 1;
+    height: 1px;
+    background: var(--color-text-soft);
+}
+
+.social-links {
+    grid-column: 3;
+    display: flex;
+    gap: 1rem;
+}
+
+.social-links a {
+    display: block;
+    transition: transform 0.25s ease;
+}
+
+.social-links a:hover {
+    transform: translateY(-3px) scale(1.1);
+}
+
+.social-links img {
+    width: 2.25rem;
+    height: 2.25rem;
+}
+
+.copyright {
+    grid-column: 1 / -1;
+    justify-self: center;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* 10. Animações ------------------------------------------------------------ */
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(2rem);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes settle {
+    from {
+        transform: scale(1.08);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+/* Ao entrar: a foto principal se assenta e o título sobe */
+.hero-image {
+    animation: settle 2.4s ease-out both;
+}
+
+.hero-title {
+    animation: fade-up 1s 0.25s ease-out both;
+}
+
+/* Aparecer ao rolar a página.
+   Os elementos com data-reveal começam invisíveis; o script.js adiciona .is-visible
+   quando eles entram na tela. Isso só vale se o script carregou (classe .js no <html>):
+   se não carregar, o conteúdo aparece normalmente. */
+html.js [data-reveal]:not(.is-visible) {
+    opacity: 0;
+}
+
+html.js [data-reveal].is-visible {
+    animation: fade-up 0.8s ease-out backwards;
+    animation-delay: var(--delay, 0s);
+}
+
+/* Respeita quem pediu menos movimento no sistema */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    html.js [data-reveal]:not(.is-visible) {
+        opacity: 1;
+    }
+}
+
+/* 11. Telas pequenas ---------------------------------------------------------
+   Sem menu hambúrguer: no cabeçalho, linha 1 = logo + botão, linha 2 = menu.
+   Assim continua fixo sem ocupar metade da tela. */
+@media (max-width: 62rem) {
+    .site-header {
+        flex-wrap: wrap;
+        gap: 0.4rem 1rem;
+        padding-block: 0.75rem;
+    }
+
+    /* "display: contents" deixa o menu e o botão se organizarem direto no cabeçalho */
+    .header-actions {
+        display: contents;
+    }
+
+    .logo {
+        order: 1;
+    }
+
+    .site-header .button {
+        order: 2;
+        padding: 0.55rem 1.1rem;
+        font-size: 0.8rem;
+    }
+
+    .main-nav {
+        order: 3;
+        flex: 0 0 100%;
+    }
+
+    .main-nav ul {
+        gap: 0.4rem 1.25rem;
+    }
+
+    .main-nav a {
+        font-size: 0.9rem;
+    }
+
+    .films-grid,
+    .films-grid[data-count] {
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        grid-auto-rows: clamp(13rem, 45vw, 22rem);
+    }
+
+    .film-card:first-child {
+        grid-row: auto;
+    }
+
+    .about,
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .about-photo {
+        width: min(100%, 26rem);
+    }
+}
+
+@media (max-width: 40rem) {
+    .hero {
+        min-height: 32rem;
+    }
+
+    .films-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card img {
+        aspect-ratio: 4 / 5;
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        column-count: 2;
+    }
+
+    .carousel-slide img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .footer-info {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+
+    .footer-info::after {
+        display: none;
+    }
+
+    .footer-logo,
+    .social-links {
+        grid-column: 1;
+    }
+}
 
