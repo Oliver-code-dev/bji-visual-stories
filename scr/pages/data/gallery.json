@@ -1,1 +1,95 @@
-
+{
+  "featured": [
+    {
+      "id": "1t4C3ySqtKXsZW0j5akMjPziWWVuxhYUZ",
+      "alt": "Foto de la exposición, número 1"
+    },
+    {
+      "id": "1NOpKPc-6l0oAd84TaUqxGpw_HpGhR--D",
+      "alt": "Foto de la exposición, número 2"
+    },
+    {
+      "id": "11WCFIpTTa6SUb2WKQpuzrKgU0kq1grlf",
+      "alt": "Foto de la exposición, número 3"
+    },
+    {
+      "id": "1u_HrQ3tTLmjf4yUG8v8qzamcJksFYDjn",
+      "alt": "Foto de la exposición, número 4"
+    },
+    {
+      "id": "1MElVR8ODGzskZ6IYj5svrK02EsJbByeR",
+      "alt": "Foto de la exposición, número 5"
+    }
+  ],
+  "years": [
+    {
+      "year": 2026,
+      "photos": [
+        {
+          "id": "1t4C3ySqtKXsZW0j5akMjPziWWVuxhYUZ",
+          "alt": "Foto de la exposición, número 1"
+        },
+        {
+          "id": "1NOpKPc-6l0oAd84TaUqxGpw_HpGhR--D",
+          "alt": "Foto de la exposición, número 2"
+        },
+        {
+          "id": "11WCFIpTTa6SUb2WKQpuzrKgU0kq1grlf",
+          "alt": "Foto de la exposición, número 3"
+        },
+        {
+          "id": "1u_HrQ3tTLmjf4yUG8v8qzamcJksFYDjn",
+          "alt": "Foto de la exposición, número 4"
+        },
+        {
+          "id": "1MElVR8ODGzskZ6IYj5svrK02EsJbByeR",
+          "alt": "Foto de la exposición, número 5"
+        },
+        {
+          "id": "1axdZe_5J1Uc0yKKrej2OXZrTmOyrBHqV",
+          "alt": "Foto de la exposición, número 6"
+        },
+        {
+          "id": "1MHYWQ_7BBtE5PnEAwtKqgRAysXYyymoo",
+          "alt": "Foto de la exposición, número 7"
+        },
+        {
+          "id": "1mJOGW7TJworviQnJYP4fbPJuDWr34w-7",
+          "alt": "Foto de la exposición, número 8"
+        },
+        {
+          "id": "1nelX4RE7duMDY9KRmHLaGLqIH5J2u7Eg",
+          "alt": "Foto de la exposición, número 9"
+        },
+        {
+          "id": "1QzwDV7kyCAvfLeePqGaU06e_x5Q-rX7c",
+          "alt": "Foto de la exposición, número 10"
+        },
+        {
+          "id": "1ojG3_zlcBEbUuU6EHzF27cSaTn8n_lUH",
+          "alt": "Foto de la exposición, número 11"
+        },
+        {
+          "id": "13e7lMVoNvhIkhIblgtWoeQz6SEmd9_qb",
+          "alt": "Foto de la exposición, número 12"
+        },
+        {
+          "id": "1ei-yC08Z21V4HuXKwcr88rpeBsJI9h9X",
+          "alt": "Foto de la exposición, número 13"
+        },
+        {
+          "id": "1MCvXIzzacX-F7Sosuudj9qV57veJQ06i",
+          "alt": "Foto de la exposición, número 14"
+        },
+        {
+          "id": "14C3w44IFKglzvEtwHiyIBSpXevNZbuwJ",
+          "alt": "Foto de la exposición, número 15"
+        },
+        {
+          "id": "1gh1lPLIBKHhb-D9yrnVIJmzfbbbnhzC6",
+          "alt": "Foto de la exposición, número 16"
+        }
+      ]
+    }
+  ]
+}
